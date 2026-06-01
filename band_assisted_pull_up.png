@@ -1,0 +1,30 @@
+package at.ac.univie.hci.projectlumiere;
+
+public class ExerciseImage {
+    public static int getImg(String name){
+        switch(name.toLowerCase()){
+            case "alternate_lateral_pulldown":
+                return R.drawable.alternate_lateral_pulldown;
+            case "archer_pull_up":
+                return R.drawable.archer_pull_up;
+            case "assisted_parallel_close_grip_pull_up":
+                return R.drawable.assisted_parallel_close_grip_pull_up;
+            case "assisted_pull_up":
+                return R.drawable.assisted_pull_up;
+            case "assisted_standing_chin_up":
+                return R.drawable.assisted_standing_chin_up;
+            case "assisted_standing_pull_up":
+                return R.drawable.assisted_standing_pull_up;
+            case "back_extension_on_exercise_ball":
+                return R.drawable.back_extension_on_exercise_ball;
+            case "back_lever":
+                return R.drawable.back_lever;
+            case "back_pec_stretch":
+                return R.drawable.back_pec_stretch;
+            case "band_assisted_pull_up":
+                return R.drawable.band_assisted_pull_up;
+            default:
+                return R.drawable.exercises;
+        }
+    }
+}

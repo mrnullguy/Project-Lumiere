@@ -1,0 +1,53 @@
+package at.ac.univie.hci.projectlumiere;
+
+import android.widget.TextView;
+import android.widget.Button;
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.CountDownTimer;
+
+import android.os.Bundle;
+
+public class WorkoutSessionActivity extends AppCompatActivity{
+    TextView restTimerText;
+    Button saveSetButton;
+
+    CountDownTimer restTimer;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState){
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_workout_session);
+
+        restTimerText = findViewById(R.id.restTimerText);
+        saveSetButton = findViewById(R.id.saveSetButton);
+
+        saveSetButton.setOnClickListener(v -> {
+            startRestTimer(90);
+        });
+    }
+
+    private void startRestTimer(int seconds){
+        if(restTimer != null){
+            restTimer.cancel();
+        }
+
+        restTimer = new CountDownTimer(seconds * 1000L, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished){
+                long sec = millisUntilFinished / 1000;
+
+                long min = sec / 60;
+                long rem = sec % 60;
+
+                restTimerText.setText(
+                        String.format("Rest: %02d:%02d", min, rem)
+                );
+            }
+            @Override
+            public void onFinish() {
+                restTimerText.setText("Rest Over");
+            }
+        };
+        restTimer.start();
+    }
+}

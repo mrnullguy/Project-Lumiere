@@ -1,0 +1,89 @@
+package at.ac.univie.hci.projectlumiere;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+public class ProgressActivity extends AppCompatActivity {
+
+    private TextView tvTotalWorkouts, tvTotalHours, tvCurrentStreak;
+    private TextView tvBenchWeight, tvBenchReps;
+    private TextView tvSquatWeight, tvSquatReps;
+    private TextView tvDeadliftWeight, tvDeadliftReps;
+    private TextView tvPullupWeight, tvPullupReps;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_progress);
+
+        tvTotalWorkouts = findViewById(R.id.tvTotalWorkouts);
+        tvTotalHours = findViewById(R.id.tvTotalHours);
+        tvCurrentStreak = findViewById(R.id.tvCurrentStreak);
+
+        tvBenchWeight = findViewById(R.id.tvBenchWeight);
+        tvBenchReps = findViewById(R.id.tvBenchReps);
+
+        tvSquatWeight = findViewById(R.id.tvSquatWeight);
+        tvSquatReps = findViewById(R.id.tvSquatReps);
+
+        tvDeadliftWeight = findViewById(R.id.tvDeadliftWeight);
+        tvDeadliftReps = findViewById(R.id.tvDeadliftReps);
+
+        tvPullupWeight = findViewById(R.id.tvPullupWeight);
+        tvPullupReps = findViewById(R.id.tvPullupReps);
+
+        loadMockStatistics();
+
+        BottomNavigationView bottomNavigation = findViewById(R.id.bottomNavigation);
+
+        bottomNavigation.setSelectedItemId(R.id.nav_progress);
+
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+
+            if (itemId == R.id.nav_home) {
+                Intent intent = new Intent(ProgressActivity.this, HomeActivity.class);
+                startActivity(intent);
+                return true;
+
+            } else if (itemId == R.id.nav_workout) {
+                Intent intent = new Intent(ProgressActivity.this, MainActivity.class);
+                startActivity(intent);
+                return true;
+
+            } else if (itemId == R.id.nav_calories) {
+                Intent intent = new Intent(ProgressActivity.this, CalorieTrackerActivity.class);
+                startActivity(intent);
+                return true;
+
+            } else if (itemId == R.id.nav_progress) {
+                return true;
+            }
+
+            return false;
+        });
+    }
+
+    private void loadMockStatistics() {
+        tvTotalWorkouts.setText("24");
+        tvTotalHours.setText("18.5h");
+        tvCurrentStreak.setText("4 wks");
+
+        tvBenchWeight.setText("50 kg");
+        tvBenchReps.setText("10");
+
+        tvSquatWeight.setText("80 kg");
+        tvSquatReps.setText("8");
+
+        tvDeadliftWeight.setText("90 kg");
+        tvDeadliftReps.setText("10");
+
+        tvPullupWeight.setText("+10 kg");
+        tvPullupReps.setText("8");
+    }
+}

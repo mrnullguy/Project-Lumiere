@@ -1,0 +1,21 @@
+package at.ac.univie.hci.projectlumiere;
+
+public class WorkoutSet {
+
+    private float weight;
+    private int reps;
+
+
+    public WorkoutSet(float weight, int reps) {
+        this.weight = weight;
+        this.reps = reps;
+    }
+
+    public float getWeight() {
+        return weight;
+    }
+
+    public int getReps() {
+        return reps;
+    }
+}

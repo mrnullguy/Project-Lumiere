@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:background="@color/background"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp"
+            android:paddingTop="36dp">
+
+            <TextView
+                android:text="Today&apos;s Nutrition"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/supportMessageText"
+                android:text="No need to be perfect, stay consistent."
+                android:textSize="16sp"
+                android:textColor="#D7D2DC"
+                android:layout_marginTop="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <ProgressBar
+                android:id="@+id/calorieProgressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:max="2200"
+                android:progress="0"
+                android:layout_marginTop="24dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/calorieStatusText"
+                android:text="0 / 2200 kcal logged"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="16dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/remainingCaloriesText"
+                android:text="2200 kcal remaining"
+                android:textSize="17sp"
+                android:textColor="#D7D2DC"
+                android:layout_marginTop="6dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/extraCaloriesText"
+                android:text="0 kcal over goal"
+                android:textSize="17sp"
+                android:textColor="#D7D2DC"
+                android:layout_marginTop="6dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:text="Add calories"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="30dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/calorieInput"
+                android:hint="Enter kcal, e.g. 450"
+                android:inputType="number"
+                android:maxLength="4"
+                android:autofillHints=""
+                android:textColor="#FFFFFF"
+                android:textColorHint="#AFA8B8"
+                android:backgroundTint="#D7D2DC"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:layout_marginTop="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/addCaloriesButton"
+                android:text="Add"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#2F2440"
+                android:backgroundTint="#D7C4FF"
+                android:layout_marginTop="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="54dp" />
+
+            <Button
+                android:id="@+id/resetCaloriesButton"
+                android:text="Reset Today"
+                android:textSize="16sp"
+                android:textColor="#2F2440"
+                android:backgroundTint="#D7C4FF"
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="54dp" />
+
+            <TextView
+                android:text="Meal ideas"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="34dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/mealSuggestionText"
+                android:text="Choose a meal type to get a simple suggestion."
+                android:textSize="17sp"
+                android:textColor="#D7D2DC"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginTop="12dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/breakfastButton"
+                android:text="Breakfast Idea"
+                android:textSize="16sp"
+                android:textColor="#2F2440"
+                android:backgroundTint="#D7C4FF"
+                android:layout_marginTop="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="54dp" />
+
+            <Button
+                android:id="@+id/lunchButton"
+                android:text="Lunch Idea"
+                android:textSize="16sp"
+                android:textColor="#2F2440"
+                android:backgroundTint="#D7C4FF"
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="54dp" />
+
+            <Button
+                android:id="@+id/dinnerButton"
+                android:text="Dinner Idea"
+                android:textSize="16sp"
+                android:textColor="#2F2440"
+                android:backgroundTint="#D7C4FF"
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginBottom="24dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:menu="@menu/bottom_nav_menu" />
+
+</LinearLayout>

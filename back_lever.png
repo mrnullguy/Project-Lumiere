@@ -1,0 +1,81 @@
+package at.ac.univie.hci.projectlumiere;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+
+public class ExerciseAdapter extends RecyclerView.Adapter<ExerciseAdapter.ExerciseViewHolder> {
+
+    private List<Exercise> exercises;
+    private OnExerciseClickListener listener;
+
+    public interface OnExerciseClickListener {
+        void onExerciseClick(Exercise exercise);
+    }
+
+    public ExerciseAdapter(List<Exercise> exercises, OnExerciseClickListener listener) {
+        this.exercises = exercises;
+        this.listener = listener;
+    }
+
+    @NonNull
+    @Override
+    public ExerciseViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater
+                .from(parent.getContext())
+                .inflate(R.layout.exercise_item, parent, false);
+
+        return new ExerciseViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ExerciseViewHolder holder, int position) {
+        Exercise exercise = exercises.get(position);
+
+        holder.nameText.setText(formatExerciseName(exercise.getName()));
+
+        holder.itemView.setOnClickListener(v -> {
+            listener.onExerciseClick(exercise);
+        } );
+    }
+
+    @Override
+    public int getItemCount() {
+        return exercises.size();
+    }
+
+    private String formatExerciseName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            return "Exercise";
+        }
+
+        String[] words = name.replace("_", " ").split(" ");
+        StringBuilder result = new StringBuilder();
+
+        for (String word : words) {
+            if (word.length() > 0) {
+                result.append(word.substring(0, 1).toUpperCase())
+                        .append(word.substring(1).toLowerCase())
+                        .append(" ");
+            }
+        }
+
+        return result.toString().trim();
+    }
+
+    public static class ExerciseViewHolder extends RecyclerView.ViewHolder {
+
+        TextView nameText;
+
+        public ExerciseViewHolder(@NonNull View itemView) {
+            super(itemView);
+            nameText = itemView.findViewById(R.id.exerciseNameText);
+        }
+    }
+}

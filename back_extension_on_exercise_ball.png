@@ -1,0 +1,52 @@
+package at.ac.univie.hci.projectlumiere;
+
+import java.util.List;
+
+public class Exercise {
+
+    private String id;
+    private String name;
+    private String bodyPart;
+    private String equipment;
+    private List<String> instructions;
+    private String target;
+    private String secondary;
+    private String description;
+    private String difficulty;
+    private String category;
+
+    public String getDescription() {
+        return description;
+    }
+    public String getDifficulty() {
+        return difficulty;
+    }
+    public String getCategory() {
+        return category;
+    }
+    public String getSecondary() {return secondary;}
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getBodyPart() {
+        return bodyPart;
+    }
+
+    public String getEquipment() {
+        return equipment;
+    }
+    public List<String> getInstructions() {
+        return instructions;
+    }
+
+    public String getTarget() {
+        return target;
+    }
+
+}

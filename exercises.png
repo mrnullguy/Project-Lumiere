@@ -1,0 +1,11 @@
+package at.ac.univie.hci.projectlumiere;
+
+import java.util.List;
+
+public class ExerciseImageResponse {
+    private List<ExerciseImage> results;
+
+    public List<ExerciseImage> getResults() {
+        return results;
+    }
+}

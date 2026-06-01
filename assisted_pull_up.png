@@ -1,0 +1,23 @@
+package at.ac.univie.hci.projectlumiere;
+
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.http.GET;
+import retrofit2.http.Headers;
+
+public interface ApiService {
+
+    @Headers({
+            "X-RapidAPI-Key: 19482335demsh6225a27fb7ec528p1b99b2jsn9cc2afa3a770",
+            "X-RapidAPI-Host: exercisedb.p.rapidapi.com"
+    })
+
+    @GET("exercises?")
+    Call<List<Exercise>> getExercises();
+/*
+    @GET("exerciseimage/?exercise=")
+    Call<ExerciseImageResponse> getExerciseImages(@retrofit2.http.Query("exercise") int exerciseId);
+    */
+
+}
